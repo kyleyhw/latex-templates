@@ -38,7 +38,7 @@ one.
 
 ## 1. Principles
 
-Five commitments drive every rule that follows.
+Six commitments drive every rule that follows.
 
 1. **Self-contained.** The note assumes a stated level of mathematics and
    defines everything beyond it, mathematical and domain-specific alike,
@@ -48,15 +48,24 @@ Five commitments drive every rule that follows.
    exception is a **Fact**, which is explicitly marked as taken on trust.
    *Rationale:* the reader should be able to reconstruct each result, and
    should never have to guess which results they are being asked to accept.
-3. **Every analytic claim is checked numerically**, and the checks are
+3. **Intuition carries as much weight as rigour.** Every result comes with
+   an account of why it should be true: a limiting case, a symmetry or
+   dimensional argument, a geometric picture, or the simplest non-trivial
+   example. The account is given before the derivation and is marked as
+   heuristic; it motivates the derivation and never replaces it (principle
+   2). *Rationale:* a derivation establishes that a result holds. It does
+   not show why one would expect the result, how to recall it, or how to
+   extend it. A reader who can follow every line but could not have
+   anticipated the conclusion has verified the result without learning it.
+4. **Every analytic claim is checked numerically**, and the checks are
    tabulated in Appendix A. *Rationale:* algebra errors survive proofreading.
    An independent computation catches them, and recording it lets the reader
    see what was verified and how tightly.
-4. **Interpretation travels with the figure.** A caption says what the axes
+5. **Interpretation travels with the figure.** A caption says what the axes
    are, what pattern to look for and what to conclude. *Rationale:* a figure
    without its reading is ambiguous, and prose placed elsewhere gets
    separated from it by float placement.
-5. **The theory closes on a worked case.** *Rationale:* the case study is
+6. **The theory closes on a worked case.** *Rationale:* the case study is
    where the reader checks that the machinery answers a real question.
 
 ## 2. Document skeleton
@@ -213,6 +222,16 @@ justify its presence.
 
 ## 8. Mathematics
 
+- **State the intuition before the derivation.** Open each derivation, and
+  each major statement, with a sentence or short paragraph saying what the
+  result will be and why it is plausible: a limiting case, a symmetry or
+  dimensional argument, a picture, or the simplest non-trivial example.
+  Flag it as heuristic ("Heuristically, …", "One expects …") so it cannot
+  be mistaken for part of the proof, and after the derivation check the
+  result against it. *Rationale:* the reader who knows where a derivation
+  is going can follow its steps as choices rather than as manipulations,
+  and a result that contradicts the stated expectation exposes either an
+  algebra error or a wrong intuition, both worth finding.
 - **Derive from first principles and show intermediate steps.** Do not skip
   from a setup to a result "by algebra"; the reader should be able to check
   every line.
@@ -382,7 +401,7 @@ Score function              & \ref{sec:score} & central differences, 3 configura
 | Result | the measured agreement: tolerance, digits, or both numbers |
 
 The check scripts are committed alongside the note. *Rationale:* see §1,
-principle 3. Tabulating the checks makes an unverified claim conspicuous by
+principle 4. Tabulating the checks makes an unverified claim conspicuous by
 its absence.
 
 ## 16. Emphasis and voice
