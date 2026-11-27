@@ -20,7 +20,8 @@ lecture-notes/
 ## Documentation
 
 - [Formatting guide](docs/formatting-guide.md): the document skeleton, the
-  statement system, mathematical typography, figures, tables,
+  statement system, mathematical typography, the intuition-building
+  devices modelled on Griffiths and Tao, figures, tables,
   cross-references, citations, the verification appendix, and the design
   values with the reasons for each.
 

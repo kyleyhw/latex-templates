@@ -22,17 +22,20 @@ one.
 6. [Part 0: notation and vocabulary](#6-part-0-notation-and-vocabulary)
 7. [Numbered statements](#7-numbered-statements)
 8. [Mathematics](#8-mathematics)
-9. [Summary and algorithm boxes](#9-summary-and-algorithm-boxes)
-10. [Figures](#10-figures)
-11. [Tables](#11-tables)
-12. [Cross-references](#12-cross-references)
-13. [Citations and references](#13-citations-and-references)
-14. [Closing Part: case study and limits](#14-closing-part-case-study-and-limits)
-15. [Appendix A: numerical verification](#15-appendix-a-numerical-verification)
-16. [Emphasis and voice](#16-emphasis-and-voice)
-17. [Building](#17-building)
-18. [Class reference](#18-class-reference)
-19. [Design values](#19-design-values)
+9. [Intuition](#9-intuition)
+10. [Summary and algorithm boxes](#10-summary-and-algorithm-boxes)
+11. [Figures](#11-figures)
+12. [Tables](#12-tables)
+13. [Cross-references](#13-cross-references)
+14. [Citations and references](#14-citations-and-references)
+15. [Closing Part: case study and limits](#15-closing-part-case-study-and-limits)
+16. [Appendix A: numerical verification](#16-appendix-a-numerical-verification)
+17. [Emphasis and voice](#17-emphasis-and-voice)
+18. [Building](#18-building)
+19. [Class reference](#19-class-reference)
+20. [Design values](#20-design-values)
+
+[References](#references)
 
 ---
 
@@ -48,12 +51,13 @@ Six commitments drive every rule that follows.
    exception is a **Fact**, which is explicitly marked as taken on trust.
    *Rationale:* the reader should be able to reconstruct each result, and
    should never have to guess which results they are being asked to accept.
-3. **Intuition carries as much weight as rigour.** Every result comes with
-   an account of why it should be true: a limiting case, a symmetry or
-   dimensional argument, a geometric picture, or the simplest non-trivial
-   example. The account is given before the derivation and is marked as
-   heuristic; it motivates the derivation and never replaces it (principle
-   2). *Rationale:* a derivation establishes that a result holds. It does
+3. **Intuition carries as much weight as rigour.** Every result is
+   surrounded by informal material, in the manner of Griffiths and Tao
+   (§9): before it, an account of why it should be true; after it, a check
+   against a limiting case or a concrete example. The informal material is
+   marked as heuristic; it motivates and tests the derivation and never
+   replaces it (principle 2). *Rationale:* a derivation establishes that a
+   result holds. It does
    not show why one would expect the result, how to recall it, or how to
    extend it. A reader who can follow every line but could not have
    anticipated the conclusion has verified the result without learning it.
@@ -222,16 +226,11 @@ justify its presence.
 
 ## 8. Mathematics
 
-- **State the intuition before the derivation.** Open each derivation, and
-  each major statement, with a sentence or short paragraph saying what the
-  result will be and why it is plausible: a limiting case, a symmetry or
-  dimensional argument, a picture, or the simplest non-trivial example.
-  Flag it as heuristic ("Heuristically, …", "One expects …") so it cannot
-  be mistaken for part of the proof, and after the derivation check the
-  result against it. *Rationale:* the reader who knows where a derivation
-  is going can follow its steps as choices rather than as manipulations,
-  and a result that contradicts the stated expectation exposes either an
-  algebra error or a wrong intuition, both worth finding.
+- **Surround each derivation with its intuition.** State what the result
+  will be and why it is plausible before deriving it, and check the result
+  after. §9 gives the devices and the minimum required. *Rationale:* the
+  reader who knows where a derivation is going can follow its steps as
+  choices rather than as manipulations.
 - **Derive from first principles and show intermediate steps.** Do not skip
   from a setup to a result "by algebra"; the reader should be able to check
   every line.
@@ -250,7 +249,100 @@ justify its presence.
 - **Define every symbol** in the notation table or at its first use.
   $\log$ is the natural logarithm throughout.
 
-## 9. Summary and algorithm boxes
+## 9. Intuition
+
+Principle 3 is implemented by the devices in this section. They are taken
+from the expository practice of two authors: Griffiths
+[[1]](#ref-griffiths-2017) for physical reasoning and Tao
+[[2]](#ref-tao-2016) for mathematical reasoning. Both surround each formal
+result with informal material that the formal result then confirms or
+corrects, and both keep the two visibly apart.
+
+Tao divides mathematical learning into three stages
+[[3]](#ref-tao-stages): *pre-rigorous* (examples, loose notions and
+computation, without proof), *rigorous* (precise statements and proofs),
+and *post-rigorous* (intuition again, now reliable because the rigorous
+stage has corrected it, and convertible into a proof on demand). **A note
+aims at the third stage.** *Rationale:* this fixes what "intuition" means
+in this format. It is not a loose substitute for the derivation. It is the
+expectation the reader holds before the derivation, and the corrected
+picture they hold after it. Each device below therefore sits on one side of
+a result: before it, to build the expectation, or after it, to test and
+correct that expectation.
+
+### Devices
+
+| Device | Position | Content | Markup |
+| :--- | :--- | :--- | :--- |
+| Motivating question | opening of a section | the problem in the form the reader would ask it, then the obvious approach and the exact step at which it fails | opening paragraph |
+| Model case | before a general statement | the simplest non-trivial instance worked in full: lowest dimension, highest symmetry, or a single term of the sum | `\paragraph{Model case.}` |
+| Informal statement | immediately before a Theorem or Proposition | the result in one sentence of words, with a note of what the wording glosses over | a sentence opening "Informally, …" |
+| Proof strategy | first paragraph of a proof longer than about half a page | the one idea the proof turns on, and where the difficulty lies | a paragraph opening "*Strategy.*" |
+| Check | after a framed result | limiting cases, units or scaling, symmetry, sign: whether the result reduces to a known one and behaves as expected at the extremes | `\paragraph{Check.}` |
+| Worked example | after a main result | the result applied to a concrete instance, carried through to numbers | `\paragraph{Example.}` |
+| Role of the hypotheses | after a Theorem | for each hypothesis, what fails without it, with a counterexample where one is short | `\paragraph{Remark.}` |
+| Misconception | wherever a wrong argument is tempting | the tempting argument stated in full, then the step at which it breaks | `\paragraph{Warning.}` |
+| Picture | wherever the result has a geometric or physical reading | a figure, or a described mental image, of what the formula measures | a `figure` (§11) or a sentence |
+
+The first four build the expectation; the next four test it; the picture
+serves either side. All but the figure use the run-in lead of §5, so no
+device needs markup beyond what the class already provides.
+
+The devices that precede a result, and the remark on hypotheses, are
+characteristic of Tao: an informal version before the formal statement, a
+toy case before the general one, the strategy before the proof, and after a
+theorem a remark on why each hypothesis is there. His opening chapter
+motivates rigour itself by this method, exhibiting plausible manipulations
+of series and limits that produce false conclusions
+[[2]](#ref-tao-2016). The check, the worked example and the picture are
+characteristic of Griffiths: examples interleaved with the text rather
+than deferred to the end of a chapter, a computed field followed by its
+far-field limit, and operators introduced by what they measure
+(divergence as the spreading of sawdust sprinkled on a pond, curl as the
+turning of a small paddle wheel) before they are used in a calculation
+[[1]](#ref-griffiths-2017).
+
+### Rules
+
+- **Each main result carries at least one device before it and one after
+  it.** A Theorem, and any result framed with `\keyresult`, has an informal
+  statement or a model case above it and a check or a worked example below
+  it. The remaining devices are used where they apply. *Rationale:* one on
+  each side is the smallest set that both builds an expectation and tests
+  it. Requiring every device everywhere would bury the derivation.
+- **A model case is worked before it is generalised.** The general
+  derivation is then presented as the removal of the model's
+  simplifications, one at a time, and says which step each removal
+  affects. *Rationale:* the reader sees which parts of the general argument
+  carry the idea and which only handle the generality.
+- **A check is a computation, not a remark.** "As $n \to \infty$ this
+  reduces to Eq. (3.2)" is shown in a line or two, not asserted. At least
+  one limiting case is taken in which the answer is known independently.
+  *Rationale:* an asserted limit can be wrong in the same way as the
+  result it is meant to test.
+- **The informal is kept visibly apart from the formal.** Heuristic
+  material never appears inside a statement body, and inside a proof only
+  as the marked strategy paragraph. Its lead or opening word ("Informally",
+  "Heuristically", "One expects") identifies it. *Rationale:* this is the
+  same contract as the Fact (§7). The reader must always know what has
+  been proved and what has only been made plausible.
+- **A failed expectation is reported.** Where the derivation contradicts
+  the expectation stated before it, the text says so and says which was
+  wrong and why. *Rationale:* in Tao's account the purpose of rigour is to
+  eliminate bad intuition and sharpen good intuition
+  [[3]](#ref-tao-stages). A correction the reader watches happen is the
+  most direct way to do both.
+- **Remarks on hypotheses are local; their collection is global.** Each
+  remark sits under its theorem. The closing Part's *Assumptions and where
+  they fail* (§15) gathers them into one list.
+- **The summary box does not replace a check.** The box (§10) restates a
+  result in plain language. It does not test it.
+- **Intuition passages may address the reader directly** and may ask
+  questions ("What happens as $n \to \infty$?"), as both models do.
+  Otherwise the register is that of §17. The colloquial asides of
+  Griffiths's prose are not part of the format.
+
+## 10. Summary and algorithm boxes
 
 **Summary box** (`summary`): a light-blue box with a navy bar on the left,
 set in small type, with no label. Place one immediately after a derivation.
@@ -285,7 +377,7 @@ Each step cites the result it relies on.
 The class's `algorithm` environment clashes with the `algorithm` package; do
 not load both.
 
-## 10. Figures
+## 11. Figures
 
 - **The caption is the interpretation.** Its first sentence names the subject
   or states the finding. Never title a caption by its function ("How to read
@@ -309,7 +401,7 @@ not load both.
   the figure, in italics: *Animated version: \href{url}{the fit assembling
   stage by stage} (video, 20 s).*
 
-## 11. Tables
+## 12. Tables
 
 - `booktabs` rules only: `\toprule`, `\midrule` under the header row,
   `\bottomrule`. Use no vertical rules.
@@ -333,7 +425,7 @@ $y$ & last row \\
 \end{tabularx}
 ```
 
-## 12. Cross-references
+## 13. Cross-references
 
 - **Always `\cref` / `\Cref`** (the latter at the start of a sentence), never
   a hand-typed number and never `Theorem~\ref{...}`. cleveref prints the kind
@@ -347,7 +439,7 @@ $y$ & last row \\
   choosing it well)" is fine. A proof that relies on a result stated later is
   not.
 
-## 13. Citations and references
+## 14. Citations and references
 
 - In-text: numbered brackets via `\cite{key}`, which renders as "[1]" and
   links to the entry.
@@ -368,7 +460,7 @@ $y$ & last row \\
   function-space view of §2 in its original form.)"
 - Keys follow `surname-year`.
 
-## 14. Closing Part: case study and limits
+## 15. Closing Part: case study and limits
 
 The last Part, **Practice**, contains at least:
 
@@ -380,7 +472,7 @@ The last Part, **Practice**, contains at least:
 - **Assumptions and where they fail** (or *When X wins, and when it cannot*):
   each assumption the derivation made, when it breaks, and what goes wrong.
 
-## 15. Appendix A: numerical verification
+## 16. Appendix A: numerical verification
 
 `\appendix` followed by `\section{Numerical verification}`, opening with
 "Every analytic claim above was checked numerically; seeds are fixed so the
@@ -404,7 +496,7 @@ The check scripts are committed alongside the note. *Rationale:* see §1,
 principle 4. Tabulating the checks makes an unverified claim conspicuous by
 its absence.
 
-## 16. Emphasis and voice
+## 17. Emphasis and voice
 
 - **Bold** marks (i) a term at its point of definition, and (ii) the one
   sentence per paragraph or section that carries the conclusion ("**The
@@ -418,7 +510,7 @@ its absence.
 - Define jargon at first use, even when it appears in the notation table.
 - No emoji, and no decorative symbols in running text.
 
-## 17. Building
+## 18. Building
 
 ```bash
 pdflatex template.tex
@@ -432,12 +524,12 @@ are all in standard TeX Live / MiKTeX: `geometry`, `amsmath`, `amsthm`,
 `newpx`, `microtype`, `xcolor`, `titlesec` (with `titletoc`), `fancyhdr`,
 `lastpage`, `framed`, `graphicx`, `caption`, `array`, `booktabs`,
 `tabularx`, `hyperref`, `cleveref`. `colortbl` is deliberately avoided (see
-§19).
+§20).
 
 To use the class, place `lecturenotes.cls` next to the `.tex` file, or in a
 directory on `TEXINPUTS`.
 
-## 18. Class reference
+## 19. Class reference
 
 | Command / environment | Purpose |
 | :--- | :--- |
@@ -457,7 +549,7 @@ directory on `TEXINPUTS`.
 | `verification` | Appendix A table: Claim, §, Check, Result |
 | `\cref`, `\Cref` | kind-aware, linked cross-references |
 
-## 19. Design values
+## 20. Design values
 
 | Element | Value | Reason |
 | :--- | :--- | :--- |
@@ -471,3 +563,11 @@ directory on `TEXINPUTS`.
 | Page breaks | club/widow/display-widow penalties 10000; `emergencystretch` 1.5 em; `nobottomtitles*` | no stranded lines or headings; a slightly loose line is preferred to one that runs into the margin |
 | Figure placement | `htb`; float-only pages top-aligned | a figure stays near its first reference and is never deferred to the end of a Part |
 | Contents | Parts + sections, black entries, own page | an outline that fits on one page; navy links on every entry would be loud |
+
+## References
+
+<span id="ref-griffiths-2017">[1]</span> Griffiths, D. J. (2017). *Introduction to Electrodynamics* (4th ed.). Cambridge University Press. [Link](https://doi.org/10.1017/9781108333511)
+
+<span id="ref-tao-2016">[2]</span> Tao, T. (2016). *Analysis I* (3rd ed.). Texts and Readings in Mathematics, 37. Springer Singapore. [Link](https://doi.org/10.1007/978-981-10-1789-6)
+
+<span id="ref-tao-stages">[3]</span> Tao, T. *There's more to mathematics than rigour and proofs.* Career advice, What's new (blog). [Link](https://terrytao.wordpress.com/career-advice/theres-more-to-mathematics-than-rigour-and-proofs/)
