@@ -37,8 +37,9 @@ and either can be updated without touching the other.
 ## Elements for exercise sheets
 
 See [`exercises/docs/formatting-guide.md`](../../exercises/docs/formatting-guide.md):
-`question`, `solution`, `qparts`, `\mks`, `\workspace`, `\answerline`,
-`\ms`, `\msalign`, `\mcoptions`, `\papersection`.
+`\examcover`, `\markgrid`, `\examcontents`, `\totalmarks`,
+`\totalquestions`, `question`, `solution`, `qparts`, `\mks`, `\workspace`,
+`\answerline`, `\ms`, `\msalign`, `\mcoptions`, `\papersection`.
 
 ## Voice
 

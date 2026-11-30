@@ -1,8 +1,9 @@
 # Exercises
 
 An exam-style exercise sheet built on `lecturenotes.cls` with the
-`studentnotes.sty` add-on: an instructions page in the manner of an
-examination front cover, structured and multiple-choice sections with marks
+`studentnotes.sty` add-on: a one-page front cover in the manner of an
+examination paper (instructions, information and a marking grid built from
+the questions' marks), structured and multiple-choice sections with marks
 and working space, and an answer section whose solutions are linked to their
 questions in both directions and carry mark-scheme codes.
 
@@ -24,7 +25,7 @@ self-contained like the others; keep them identical to the files in
 ## Documentation
 
 - [Formatting guide](docs/formatting-guide.md): the sheet's structure, the
-  question and answer machinery, marks and mark-scheme codes, working space,
+  front cover and marking grid, the question and answer machinery, marks and mark-scheme codes, working space,
   multiple choice, figures in questions, and checking.
 - [Student notes add-on](../lecture-notes/docs/student-notes.md): the notes
   elements of `studentnotes.sty`.

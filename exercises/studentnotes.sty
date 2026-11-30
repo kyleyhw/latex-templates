@@ -7,12 +7,13 @@
 %
 % It changes nothing in the class. It adds intuition and method boxes, worked
 % examples with answer lines, roomier spacing, and the machinery of an
-% exam-style exercise sheet: questions linked to their answers and back, marks,
-% working space, answer lines and mark-scheme codes.
+% exam-style exercise sheet: a one-page front cover with a marking grid,
+% questions linked to their answers and back, marks, working space, answer
+% lines and mark-scheme codes.
 % Documentation: docs/student-notes.md (lecture-notes/) and
 % docs/formatting-guide.md (exercises/).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{studentnotes}[2026/11/30 v1.0 Student-level additions to lecturenotes.cls]
+\ProvidesPackage{studentnotes}[2026/11/30 v1.1 Student-level additions to lecturenotes.cls]
 
 % ---------------------------------------------------------------------------
 % Spacing. The class's 6 pt paragraph skip suits dense notes for experts; a
@@ -80,12 +81,14 @@
 % a jump shows the heading itself, not the line below it.
 % ---------------------------------------------------------------------------
 \newcounter{question}
+\newcounter{sn@qmarks}% marks of the current question, summed by \mks
 \newcommand{\sn@qhead}[1]{\textbf{\color{notenavy}#1}}
 \newenvironment{question}[1]
   {\par\addvspace{18pt}\refstepcounter{question}\label{#1}%
+   \setcounter{sn@qmarks}{0}%
    \noindent\Hy@raisedlink{\hypertarget{q:#1}{}}%
    \hyperlink{a:#1}{\sn@qhead{Question \thequestion}}\par\nopagebreak}
-  {\par}
+  {\par\sn@recordquestion}
 \newenvironment{solution}[1]
   {\par\addvspace{18pt}%
    \noindent\Hy@raisedlink{\hypertarget{a:#1}{}}%
@@ -102,7 +105,8 @@
 % \mks{n}: the mark allocation, "[n]", pushed to the right margin as on the
 % Cambridge papers; it drops to the next line if the part ends near the margin.
 % (Not \marks, which is a TeX primitive.)
-\newcommand{\mks}[1]{\unskip\nobreak\hfill\penalty50\hskip2em\null\nobreak\hfill\mbox{[#1]}}
+\newcommand{\mks}[1]{\addtocounter{sn@qmarks}{#1}%
+  \unskip\nobreak\hfill\penalty50\hskip2em\null\nobreak\hfill\mbox{[#1]}}
 
 % \workspace{<length>}: blank space for the student's working, as on an
 % examination paper. Use roughly 1--1.5 cm per mark.
@@ -141,9 +145,121 @@
 % heading without the "Part N" number, which would read oddly on a paper.
 \newcommand{\papersection}[1]{%
   \clearpage\phantomsection
+  \stepcounter{sn@ps}%
+  \Hy@raisedlink{\hypertarget{ps:\the\value{sn@ps}}{}}%
+  \protected@write\@auxout{}{\string\sn@psentry{\the\value{sn@ps}}{#1}{\thepage}}%
   \addcontentsline{toc}{part}{#1}%
   {\LARGE\bfseries\color{notenavy}#1\par}%
   \vspace{2pt}{\color{notenavy}\hrule height 0.6pt}\vspace{14pt}%
   \@afterheading}
+
+
+% ---------------------------------------------------------------------------
+% Exam-style cover page, in place of \maketitle and \tableofcontents.
+%
+%   \examcover{<course and paper line>}{<title>}{<time, marks, questions line>}
+%   ... instructions and information, as itemize lists ...
+%   \markgrid          question numbers, marks available, empty score boxes
+%   \examcontents      clickable list of the sections with page numbers
+%
+% The mark grid is built from the marks printed with \mks: each question
+% writes its total to the .aux file, so the grid appears on the second LaTeX
+% run and can never disagree with the questions. A question with no \mks
+% counts as 1 mark (the multiple-choice convention).
+% ---------------------------------------------------------------------------
+\newcommand{\sn@recordquestion}{%
+  \ifnum\value{sn@qmarks}=0 \setcounter{sn@qmarks}{1}\fi
+  \immediate\write\@auxout{%
+    \string\sn@qmark{\thequestion}{\the\value{sn@qmarks}}}}
+% \sn@qmark runs when the .aux file is read; LaTeX reads that file again at
+% \end{document}, so each question is counted only the first time.
+\gdef\sn@marktotal{0}
+\newcommand{\sn@qmark}[2]{%
+  \ifcsname sn@m@#1\endcsname\else
+    \xdef\sn@marktotal{\the\numexpr\sn@marktotal+#2\relax}%
+  \fi
+  \expandafter\xdef\csname sn@m@#1\endcsname{#2}%
+  \xdef\sn@lastq{#1}}
+% \totalmarks, \totalquestions: for the cover's summary line ("??" until the
+% second run, like an unresolved \ref).
+\newcommand{\totalmarks}{\@ifundefined{sn@lastq}{??}{\sn@marktotal}}
+\newcommand{\totalquestions}{\@ifundefined{sn@lastq}{??}{\sn@lastq}}
+
+\newcommand{\examcover}[3]{%
+  \thispagestyle{empty}%
+  % The cover is set compactly so that it fits on one page, like a real
+  % front cover: small type, tight lists. \examcontents closes this group.
+  \begingroup\small
+  \setlength{\parskip}{4pt plus 1pt}%
+  \def\@listi{\leftmargin\leftmargini \topsep 2pt \itemsep 1pt \parsep 0pt}%
+  \let\@listI\@listi\@listi
+  {\small\color{notenavy}#1\par}\vspace{4pt}%
+  {\LARGE\bfseries\color{notenavy}#2\par}\vspace{4pt}%
+  {\color{notenavy}\hrule height 0.6pt}\vspace{8pt}%
+  {\small #3\par}\vspace{14pt}%
+  \noindent Name\enspace\rule{7cm}{0.4pt}\hfill
+  Date\enspace\rule{3.5cm}{0.4pt}\par\vspace{6pt}}
+
+% \markgrid: blocks of up to 10 questions (number, marks available, score),
+% then the total. The cells of a block are gathered by a recursive macro first
+% and the table is typeset afterwards, outside the recursion: a table inside a
+% recursive macro trips LaTeX's look-ahead for \\ and loops.
+\newcount\sn@gi \newcount\sn@glim \newcount\sn@gtotal
+\newcommand{\sn@gridcells}{%
+  \ifnum\sn@gi>\sn@glim\relax\else
+    \edef\sn@spec{\sn@spec p{0.85cm}|}%
+    \edef\sn@rq{\sn@rq & \hfil\the\sn@gi}%
+    \edef\sn@rm{\sn@rm & \hfil\csname sn@m@\the\sn@gi\endcsname}%
+    \edef\sn@rs{\sn@rs & \vrule height 14pt width 0pt}% primitive strut: survives repeated \edef
+    \global\advance\sn@gtotal by \csname sn@m@\the\sn@gi\endcsname\relax
+    \advance\sn@gi by 1
+    \expandafter\sn@gridcells
+  \fi}
+% \sn@gridblock{first}: one table for questions first..first+9 (or fewer).
+\newcommand{\sn@gridblock}[1]{%
+  \ifnum#1>\sn@lastq\relax\else
+    \sn@gi=#1\relax \sn@glim=#1\relax \advance\sn@glim by 9
+    \ifnum\sn@glim>\sn@lastq\relax \sn@glim=\sn@lastq\relax\fi
+    \def\sn@spec{|l|}\def\sn@rq{Question}\def\sn@rm{Marks}\def\sn@rs{Score}%
+    \sn@gridcells
+    \par\noindent
+    \edef\sn@x{\noexpand\begin{tabular}{\sn@spec}%
+      \noexpand\hline \sn@rq \noexpand\\ \noexpand\hline
+      \sn@rm \noexpand\\ \noexpand\hline
+      \sn@rs \noexpand\\ \noexpand\hline \noexpand\end{tabular}}%
+    \sn@x\par\vskip\medskipamount % primitive: \medskip would peek at \fi and loop
+  \fi}
+\newcommand{\markgrid}{%
+  \par\noindent\textbf{For marking}\par\smallskip
+  \@ifundefined{sn@lastq}{%
+    \noindent\textit{The mark grid appears after a second LaTeX run.}\par}{%
+    \global\sn@gtotal=0
+    \sn@gridblock{1}\sn@gridblock{11}\sn@gridblock{21}%
+    \noindent\begin{tabular}{|l|r|}\hline
+      Total & \rule{0pt}{14pt}\hspace{1.4cm}/\,\the\sn@gtotal \\ \hline
+    \end{tabular}\par}%
+  \vskip\bigskipamount}
+
+% \examcontents: one line of links to the sections of the sheet, with page
+% numbers, e.g. "Section A: no calculator, p. 3 · Answers and explanations,
+% p. 20". Each \papersection records its title and page in the .aux file and
+% sets a link target. \examcontents also closes the cover's group, so it must
+% be the last thing on the cover.
+\newcounter{sn@ps}
+\newcommand{\sn@psentry}[3]{%
+  \ifcsname sn@ps@#1\endcsname\else
+    \expandafter\gdef\csname sn@ps@#1\endcsname{}%
+    \g@addto@macro\sn@pslist{\sn@psitem{#1}{#2}{#3}}%
+  \fi}
+\def\sn@pslist{}
+\newif\ifsn@firstps
+\newcommand{\sn@psitem}[3]{%
+  \ifsn@firstps\sn@firstpsfalse\else\quad$\cdot$\quad\fi
+  \mbox{\hyperlink{ps:#1}{#2}, p.\,#3}}
+\newcommand{\examcontents}{%
+  \par\raggedright\noindent\textbf{On this sheet}\quad
+  \ifx\sn@pslist\@empty\textit{(appears after a second LaTeX run)}\else
+    \sn@firstpstrue{\hypersetup{linkcolor=notenavy}\sn@pslist}\fi
+  \par\endgroup}
 
 \endinput

@@ -8,27 +8,60 @@ below once. Each rule is followed by its rationale.
 
 | # | Element | Markup |
 | :--- | :--- | :--- |
-| 1 | Title page and contents | `\maketitle`, `\tableofcontents` |
-| 2 | Instructions and information | `\papersection{Instructions and information}` |
-| 3 | One section per paper or question type | `\papersection{Section A: ...}` |
-| 4 | Answers and explanations | `\papersection{Answers and explanations}` |
-| 5 | Questions by syllabus objective | `\papersection{Questions by syllabus objective}` and a table |
-| 6 | Numerical verification | `\appendix` `\section{Numerical verification}` |
-| 7 | References | `thebibliography` |
+| 1 | Front cover: header, name and date, instructions, information, marking grid, links | `\examcover`, then the lists, `\markgrid`, `\examcontents` |
+| 2 | One section per paper or question type | `\papersection{Section A: ...}` |
+| 3 | Answers and explanations | `\papersection{Answers and explanations}` |
+| 4 | Questions by syllabus objective | `\papersection{Questions by syllabus objective}` and a table |
+| 5 | Numerical verification | `\appendix` `\section{Numerical verification}` |
+| 6 | References | `thebibliography` |
 
 - **`\papersection` instead of `\part`.** The class numbers Parts from 0,
   and "Part 0 — Section A" reads oddly on an exam paper. `\papersection`
   draws the same ruled navy heading on a fresh page without a number, and
   lists it in the contents.
-- **The instructions page imitates the real front cover**, with the
-  examination's own rules (calculators, accuracy, total marks, timing) and
-  one line saying that question numbers are links. *Rationale:* practising
-  under the real instructions is part of the practice.
+- **A one-page front cover replaces the class's title and contents pages.**
+  A real paper starts with a single cover saying what the paper is, how long
+  it takes, how many marks it carries, and the rules; a mostly empty title
+  page and a separate contents page delay the first question by two pages.
+- **The cover imitates the real front cover**, with the examination's own
+  rules (calculators, accuracy, total marks, timing) and one line saying that
+  question numbers are links. *Rationale:* practising under the real
+  instructions is part of the practice.
 - **Sections follow the real papers**, e.g. "Section A: no calculator" and
   "Section B: calculator allowed", or "Section A: conventional questions" and
   "Section B: multiple-choice questions".
 
-## 2. Questions and answers
+## 2. The front cover
+
+```latex
+\examcover{Course name\quad$\cdot$\quad Topic number}
+  {Topic: Exercises}
+  {\totalquestions{} questions\quad$\cdot$\quad \totalmarks{} marks\quad$\cdot$\quad ...}
+\subsubsection*{Instructions}  ... itemize ...
+\subsubsection*{Information}   ... itemize ...
+\markgrid
+\examcontents
+```
+
+| Command | Effect |
+| :--- | :--- |
+| `\examcover{course}{title}{summary}` | course and topic line, title over a navy rule, summary line, name and date lines; no running header on the cover |
+| `\totalquestions`, `\totalmarks` | the number of questions and the total marks, counted from the questions themselves (`??` until the second run, like an unresolved reference) |
+| `\markgrid` | the marker's grid: blocks of up to ten questions with their marks available and empty score boxes, then the total |
+| `\examcontents` | one line of links to the sections with page numbers |
+
+- **The grid and the totals are built from the questions.** Each question
+  adds up its `\mks` values and writes the total to the `.aux` file, so the
+  grid appears on the second pdfLaTeX run and can never disagree with the
+  marks printed on the questions. A question with no `\mks`, such as a
+  multiple-choice question, counts as 1 mark.
+- **The cover is set compactly** (small type, tight lists) so that it fits on
+  one page. `\examcover` opens that setting and `\examcontents` closes it,
+  so `\examcontents` must be the last thing on the cover.
+- **Each `\papersection` records its title and page** for `\examcontents`,
+  and sets the link target it jumps to.
+
+## 3. Questions and answers
 
 ```latex
 \begin{question}{q:key}
@@ -61,7 +94,7 @@ Stem of the question.
   who only reads the first line of each solution should still learn the
   method.
 
-## 3. Marks, working space and answer lines
+## 4. Marks, working space and answer lines
 
 | Command | Effect | Rule |
 | :--- | :--- | :--- |
@@ -73,7 +106,7 @@ Let a long question take a page to itself rather than split across a page
 break; `\needspace` or `\clearpage` fixes a bad break once the sheet has been
 rendered and inspected.
 
-## 4. Mark-scheme codes
+## 5. Mark-scheme codes
 
 `\ms{code}` sets a code at the right margin of a line of text;
 `\msalign{code}` does the same on a line of `align*`, where `\hfill` has no
@@ -86,9 +119,9 @@ the answers.
 | HKEAA (HKDSE) | 1M method; 1A accuracy, dependent on the M before it; 1 independent; f.t. follow-through |
 
 **The codes for each part must sum to its marks.** This is worth checking by
-script (see §7): it is the most common error in a hand-written mark scheme.
+script (see §8): it is the most common error in a hand-written mark scheme.
 
-## 5. Multiple choice
+## 6. Multiple choice
 
 `\mcoptions{A}{B}{C}{D}` sets the four options in a 2 × 2 grid inside a
 `question`, so multiple-choice questions keep the two-way links. The rows are
@@ -96,7 +129,7 @@ script (see §7): it is the most common error in a hand-written mark scheme.
 the key idea, brief working, and why the most tempting wrong option is
 wrong.
 
-## 6. Figures in questions
+## 7. Figures in questions
 
 A sketch question prints blank axes in its working space, as a real paper
 does. Draw them (and any figure in a solution) with a script, at the size
@@ -104,7 +137,7 @@ they should print, and include a figure narrower than the text width with
 `\includegraphics[scale=1]{...}`: the class otherwise stretches every figure
 to `\linewidth`, which enlarges its labels.
 
-## 7. Checking
+## 8. Checking
 
 Before a sheet is used:
 
@@ -114,5 +147,7 @@ Before a sheet is used:
 3. both link targets, `q:<key>` and `a:<key>`, exist for every question (in a
    build with `\pdfcompresslevel=0 \pdfobjcompresslevel=0`, search the PDF
    for `(q:` and `(a:`);
-4. the log has no warnings or overfull or underfull boxes, and every page has
+4. the cover's totals (`\totalmarks`) agree with the total stated in the
+   Information list, which is typed by hand;
+5. the log has no warnings or overfull or underfull boxes, and every page has
    been looked at.

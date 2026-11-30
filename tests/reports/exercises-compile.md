@@ -42,3 +42,29 @@ both `\ms` (a code on a line of text) and `\msalign` (a code inside
 | Page structure | rendered pages: title, contents, instructions, Section A, Section B, answers, objectives with appendix | ✓ 7 pages |
 
 No failures.
+
+## Revision 2026-11-30: one-page front cover
+
+**Runtime:** 1.12 s (pass 1: 0.56 s, pass 2: 0.56 s), from a clean directory.
+
+**What changed.** The title page and contents page were replaced by a one-page
+front cover: `\examcover`, the instructions and information, `\markgrid`
+and `\examcontents`, added to `studentnotes.sty` (v1.1). The template is now
+5 pages instead of 7.
+
+**Why it was tested.** The marking grid and the cover's totals are built from
+the questions' marks through the `.aux` file. A fault there fails silently:
+it shows wrong numbers, or a grid that never appears. In development, a
+robust command (`\rule`) expanded inside a repeated `\edef` looped forever
+and killed every second run. That fault is fixed by using a primitive strut
+(`\vrule`).
+
+| Check | Method | Result |
+| :--- | :--- | :--- |
+| Compiles, settles | exit codes; warnings per pass from a clean directory | ✓ pass 1 has the expected undefined-reference warnings; pass 2 has 0 |
+| Grid and totals | rendered cover: Question 1 = 5 marks (2 + 3 from its parts), Question 2 = 1 mark (multiple choice, no `\mks`), total 6; summary line "2 questions · 6 marks" | ✓ |
+| Section links | `(ps:1)`–`(ps:4)` destinations in an uncompressed build; the cover line lists each section with its page | ✓ |
+| Question links | `(q:q:quadratic)`, `(a:q:quadratic)`, `(q:q:mc)`, `(a:q:mc)` | ✓ |
+| Cover fits one page | rendered page 1 | ✓ |
+| Copies identical | `cmp` of both `studentnotes.sty` copies, and of both `lecturenotes.cls` copies | ✓ |
+| Student-notes template unaffected | `lecture-notes/student-template.tex`, two passes | ✓ 0 warnings |
