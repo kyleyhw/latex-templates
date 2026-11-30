@@ -17,3 +17,10 @@ This document outlines the planned phases and tasks for developing latex-templat
 7.  [completed] Formatting guide (`cv/docs/`): rhythm and its failure modes, section-file convention, verification, optional variant strategies.
 8.  [completed] Compile and layout verification (`tests/reports/cv-compile.md`).
 
+
+## Phase 3: School-level notes and exercise sheets
+9.  [completed] `lecture-notes/studentnotes.sty`: optional add-on for school students (Big idea and Method boxes, numbered examples with answer lines, spacing), generalised from its use in a tutoring series.
+    - [completed] `student-template.tex` and `docs/student-notes.md`
+10. [completed] `exercises/`: exam-style exercise-sheet template on the class and the add-on: question/solution links both ways, marks, working space, answer lines, mark-scheme codes (Cambridge and HKEAA conventions), multiple-choice grid.
+    - [completed] `template.tex`, `README.md`, `docs/formatting-guide.md`
+11. [completed] Compile verification of both (`tests/reports/student-notes-compile.md`, `tests/reports/exercises-compile.md`).

@@ -1,0 +1,120 @@
+% student-template.tex --- a lecture note for school students: lecturenotes.cls
+% plus the optional studentnotes.sty add-on. Every element the add-on provides
+% for notes appears once, with placeholder content. The class's own elements
+% are demonstrated in template.tex; docs/student-notes.md explains the add-on.
+%
+% Build: pdflatex student-template.tex (run twice).
+\documentclass{lecturenotes}
+\usepackage{studentnotes}
+
+\title{Title of the Note}
+\subtitle{The one question this note answers?}
+\author{Author Name}
+\series{Course name --- lecture notes}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+One sentence stating the subject of the note.
+
+\paragraph{Prerequisites.} What the student should already be comfortable
+with, in one or two plain sentences. \textbf{Nothing beyond that is assumed.}
+
+\paragraph{What you should be able to do afterwards.} Three or four
+capabilities, phrased as verbs.
+
+\separator
+
+\subsubsection*{Reading map}
+
+\paragraph{Part 0 --- Notation.} \Cref{sec:notation} lists the symbols used.
+
+\paragraph{Part I --- The idea.} \Cref{sec:idea} introduces the idea, with a
+method and worked examples.
+
+\paragraph{Part II --- Practice.} \Cref{sec:case} works an exam-style
+question. \Cref{app:checks} records the checks.
+
+% ===========================================================================
+\part{Notation}
+% ===========================================================================
+
+\section{Notation}\label{sec:notation}
+
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$x$ & placeholder: the unknown \\ \rowrule
+$f(x)$ & placeholder: a function of $x$ (\cref{def:first}) \\
+\bottomrule
+\end{tabularx}
+
+% ===========================================================================
+\part{The idea}
+% ===========================================================================
+
+\section{The idea}\label{sec:idea}
+
+\begin{bigidea}
+Placeholder intuition: what the idea is and why we need it, in two or three
+plain sentences, placed \emph{before} the definition it motivates.
+\end{bigidea}
+
+Placeholder puzzle that the reader's existing tools cannot settle, followed by
+a small table or picture that makes the idea visible.
+
+\begin{definition}[name of the concept]\label{def:first}
+Placeholder definition, with the term in \textbf{bold}.
+\end{definition}
+
+\begin{method}[name of the procedure]\label{met:first}
+\begin{enumerate}
+  \item Placeholder first step.
+  \item Placeholder second step, citing what it relies on (\cref{def:first}).
+\end{enumerate}
+\end{method}
+
+\begin{example}[a first example]\label{ex:first}
+Solve $x^2 - 5x + 6 = 0$.
+\begin{align*}
+  x^2 - 5x + 6 &= (x - 2)(x - 3) = 0 \\
+  x &= 2 \ \text{ or } \ x = 3
+\end{align*}
+\answer{$x = 2$ or $x = 3$.}
+\end{example}
+
+\paragraph{Quick check.} A short question testing the idea just
+introduced.\footnote{Its answer, in a footnote so that the reader tries first.}
+
+\begin{summary}
+\textbf{The moral:} the one sentence the reader should remember from this
+section.
+\end{summary}
+
+% ===========================================================================
+\part{Practice}
+% ===========================================================================
+
+\section{Case study}\label{sec:case}
+
+Placeholder exam-style question, worked in full, using \cref{met:first} and
+\cref{ex:first}.
+
+\appendix
+\section{Numerical verification}\label{app:checks}
+
+Every answer in these notes was checked by computer; this table lists the
+checks.
+
+\begin{verification}
+\Cref{ex:first}: roots 2 and 3 & \ref{sec:idea} & substitute back & exact \\
+\end{verification}
+
+\begin{thebibliography}{9}
+\bibitem{ref-syllabus} Examining body (Year). \textit{Title of the syllabus.}
+\end{thebibliography}
+
+\end{document}

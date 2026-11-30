@@ -12,12 +12,21 @@ lecture-notes/
 ├── lecturenotes.cls          the document class
 ├── template.tex              every element once, with placeholder text
 ├── template.pdf              template.tex, compiled
+├── studentnotes.sty          optional add-on for notes written for school students
+├── student-template.tex      the add-on's elements once, with placeholder text
+├── student-template.pdf      student-template.tex, compiled
 ├── README.md                 this file
 └── docs/
-    └── formatting-guide.md   the specification: every rule and its rationale
+    ├── formatting-guide.md   the specification: every rule and its rationale
+    └── student-notes.md      the add-on: what it adds and why
 ```
 
 ## Documentation
+
+- [Student notes add-on](docs/student-notes.md): the optional
+  `studentnotes.sty` for school students. It adds Big idea and Method
+  boxes, numbered worked examples with answer lines, roomier spacing, and the
+  machinery of the [exercise-sheet template](../exercises/README.md).
 
 - [Formatting guide](docs/formatting-guide.md): the document skeleton, the
   statement system, mathematical typography, figures, tables,

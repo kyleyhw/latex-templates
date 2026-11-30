@@ -1,0 +1,38 @@
+# Student notes add-on: compile and render verification
+
+**Date:** 2026-11-30 · **Runtime:** 1.20 s total (pass 1: 0.61 s, pass 2: 0.59 s) ·
+**Engine:** pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023, Debian packages)
+
+## What was done
+
+`lecture-notes/student-template.tex`, which loads `lecturenotes.cls` and
+`studentnotes.sty`, was compiled from a clean directory with two
+`pdflatex -interaction=nonstopmode -halt-on-error` passes. The log was
+inspected for diagnostics, and every page was rendered to PNG (pdftoppm,
+50 dpi) and inspected.
+
+## Why
+
+The add-on must work on top of the unmodified class. Its numbered
+environments share the class's statement counter and must cite with the
+right kind ("Example 1.3", "Method 1.2"), which depends on being declared
+after `cleveref`, as the class's own statements are.
+
+## Test data rationale
+
+`student-template.tex` uses every element the add-on provides for notes once:
+`bigidea`, a `definition` (from the class, to show the shared counter),
+`method`, `example` with `\answer`, a *Quick check* with a footnote, and a
+`summary` carrying the moral. It cross-references each kind with `\cref`.
+
+## Checks and results
+
+| Check | Method | Result |
+| :--- | :--- | :--- |
+| Compiles | exit code of both passes | ✓ 0, 0 |
+| No diagnostics | `Warning`, `!` and over/underfull lines in the log | ✓ 0 |
+| Shared counter and kinds | rendered text: Definition 1.1, Method 1.2, Example 1.3, each cited by `\cref` with its own kind | ✓ |
+| Page structure | rendered pages: title, contents, front matter, one Part per page | ✓ 6 pages |
+| Elements render | Big idea box, Method box, Answer line, footnoted quick check, summary | ✓ |
+
+No failures.

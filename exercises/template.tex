@@ -1,0 +1,133 @@
+% template.tex --- an exam-style exercise sheet: lecturenotes.cls with the
+% studentnotes.sty add-on. Every element of the format appears once, with
+% placeholder questions. lecturenotes.cls and studentnotes.sty are copies of
+% the files in ../lecture-notes/ (keep them identical); the rules behind each
+% element are in docs/formatting-guide.md.
+%
+% Build: pdflatex template.tex (run twice: contents, links and "x of y").
+\documentclass{lecturenotes}
+\usepackage{studentnotes}
+
+\title{Topic: Exercises}
+\subtitle{Practice questions in the style of the examination}
+\author{Author Name}
+\series{Course name --- exercises}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+% ===========================================================================
+\papersection{Instructions and information}
+% ===========================================================================
+
+These questions practise one topic, in the style of the examination papers.
+They go with the lecture note of the same name.
+
+\subsubsection*{Instructions}
+\begin{itemize}
+  \item Answer \textbf{all} questions.
+  \item Write your working in the space under each part, and your final
+        answer on the dotted line.
+  \item Show all necessary working.
+\end{itemize}
+
+\subsubsection*{Information}
+\begin{itemize}
+  \item The total mark for this sheet is \textbf{6}: Section A 5 marks,
+        Section B 1 mark.
+  \item The number of marks for each part is shown in brackets~[\,].
+  \item Click a question number to jump to its answer; click the answer
+        heading to come back.
+\end{itemize}
+
+% ===========================================================================
+\papersection{Section A: structured questions}
+% ===========================================================================
+
+\begin{question}{q:quadratic}
+The equation $x^2 - 5x + k = 0$ has a root $x = 2$.
+\begin{qparts}
+  \item Find the value of $k$. \mks{2}
+        \workspace{3cm}
+        \answerline[$k =$]
+  \item Find the other root. \mks{3}
+        \workspace{4cm}
+        \answerline[$x =$]
+\end{qparts}
+\end{question}
+
+% ===========================================================================
+\papersection{Section B: multiple-choice questions}
+% ===========================================================================
+
+\begin{question}{q:mc}
+If $x^2 - 5x + 6 = 0$, then $x =$
+\mcoptions{$2$ or $3$}{$-2$ or $-3$}{$1$ or $6$}{$-1$ or $-6$}
+\workspace{2cm}
+\end{question}
+
+% ===========================================================================
+\papersection{Answers and explanations}
+% ===========================================================================
+
+\textbf{Key to the mark codes.} M = method mark; A = accuracy mark, which
+depends on the method mark before it; B = mark for a correct result on its
+own. Use the codes of the examination the sheet prepares for.
+
+\begin{solution}{q:quadratic}
+\textbf{Key idea.} A root is a value of $x$ that makes the equation true, so
+substitute it.
+\begin{qparts}
+  \item Substitute $x = 2$:
+        \begin{align*}
+          4 - 10 + k &= 0 \msalign{M1} \\
+          k &= 6 \msalign{A1}
+        \end{align*}
+        \answer{$k = 6$.}
+  \item The equation is $x^2 - 5x + 6 = 0$. \ms{B1}
+        \begin{align*}
+          (x - 2)(x - 3) &= 0 \msalign{M1} \\
+          x &= 3 \msalign{A1}
+        \end{align*}
+        \answer{the other root is $x = 3$.}
+\end{qparts}
+\textbf{Common slip.} Giving $x = 2$ again: the question asks for the
+\emph{other} root.
+\end{solution}
+
+\begin{solution}{q:mc}
+\textbf{Answer: A.} \textbf{Key idea.} Factorise:
+$(x - 2)(x - 3) = 0$. Option B has the signs reversed; check by substituting
+$x = -2$: $4 + 10 + 6 \neq 0$.
+\end{solution}
+
+% ===========================================================================
+\papersection{Questions by syllabus objective}
+% ===========================================================================
+
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+Objective & Content & Questions \\
+\midrule
+1.1 & placeholder objective & \ref{q:quadratic}, \ref{q:mc} \\
+\bottomrule
+\end{tabularx}
+
+\appendix
+\section{Numerical verification}\label{app:checks}
+
+Every answer on this sheet was checked by computer; this table lists the
+checks.
+
+\begin{verification}
+Question~\ref{q:quadratic}: $k = 6$; other root 3 & --- & substitute back & exact \\ \rowrule
+Question~\ref{q:mc}: A correct, B, C, D wrong & --- & substitute each option & exact \\
+\end{verification}
+
+\begin{thebibliography}{9}
+\bibitem{ref-syllabus} Examining body (Year). \textit{Title of the syllabus.}
+\end{thebibliography}
+
+\end{document}

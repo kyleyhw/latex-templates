@@ -1,0 +1,149 @@
+% studentnotes.sty --- an optional add-on to lecturenotes.cls for notes and
+% exercise sheets written for school students. Load it straight after the
+% class:
+%
+%   \documentclass{lecturenotes}
+%   \usepackage{studentnotes}
+%
+% It changes nothing in the class. It adds intuition and method boxes, worked
+% examples with answer lines, roomier spacing, and the machinery of an
+% exam-style exercise sheet: questions linked to their answers and back, marks,
+% working space, answer lines and mark-scheme codes.
+% Documentation: docs/student-notes.md (lecture-notes/) and
+% docs/formatting-guide.md (exercises/).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{studentnotes}[2026/11/30 v1.0 Student-level additions to lecturenotes.cls]
+
+% ---------------------------------------------------------------------------
+% Spacing. The class's 6 pt paragraph skip suits dense notes for experts; a
+% student reading alone needs each step and each idea visibly separated.
+% 10 pt is a little under one blank line at 11 pt (13.6 pt baseline).
+% ---------------------------------------------------------------------------
+\setlength{\parskip}{10pt plus 3pt minus 2pt}
+
+% ---------------------------------------------------------------------------
+% Worked examples: numbered on the class's shared counter (Example 4.7 sits
+% between Definition 4.6 and Method 4.8) and cited with \cref. Extra space
+% above and below sets each example apart from the teaching text around it.
+% Declared after the class has loaded cleveref, for the reason the class gives.
+% ---------------------------------------------------------------------------
+\newtheoremstyle{studentexample}
+  {16pt}{12pt}{\upshape}{0pt}{\bfseries}{.}{0.5em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{studentexample}
+\newtheorem{example}[theorem]{Example}
+\crefname{example}{Example}{Examples}
+
+% \answer{...}: the final answer of an example, on a line of its own.
+\newcommand{\answer}[1]{\par\smallskip\noindent\textbf{Answer:}\enspace #1\par}
+
+% ---------------------------------------------------------------------------
+% Methods: the class's boxed `algorithm`, renamed. "Method 1.6 (finding the
+% range)" reads naturally to a student; "Algorithm" does not.
+% ---------------------------------------------------------------------------
+\theoremstyle{lecturenote}
+\newtheorem{sn@method}[theorem]{Method}
+\crefname{sn@method}{Method}{Methods}
+\newenvironment{method}[1][]
+  {\begin{summary}%
+   \if\relax\detokenize{#1}\relax\begin{sn@method}%
+   \else\begin{sn@method}[#1]\fi
+   \leavevmode}
+  {\end{sn@method}\end{summary}}
+
+% ---------------------------------------------------------------------------
+% Big idea: the intuition behind a section in two or three plain sentences,
+% placed *before* the formal definition it motivates.
+% ---------------------------------------------------------------------------
+\newenvironment{bigidea}
+  {\begin{summary}\normalsize\textbf{Big idea.}\enspace}
+  {\end{summary}}
+
+% ---------------------------------------------------------------------------
+% Exercises, in the format of the examination papers, with answers grouped at
+% the end and two-way links between them.
+%
+%   \begin{question}{q:inverse}            Question 3, linked to its answer
+%     The function f is defined by ...
+%     \begin{qparts}
+%       \item Find f^{-1}(x). \mks{3}      "[3]" at the right margin
+%       \workspace{4cm}                    blank space for working
+%     \end{qparts}
+%   \end{question}
+%   ...
+%   \begin{solution}{q:inverse}            "Answer to Question 3", linked back
+%     ...
+%   \end{solution}
+%
+% The key (q:inverse) names both link targets, so a solution can sit anywhere
+% after its question. Targets are raised by one line (\Hy@raisedlink) so that
+% a jump shows the heading itself, not the line below it.
+% ---------------------------------------------------------------------------
+\newcounter{question}
+\newcommand{\sn@qhead}[1]{\textbf{\color{notenavy}#1}}
+\newenvironment{question}[1]
+  {\par\addvspace{18pt}\refstepcounter{question}\label{#1}%
+   \noindent\Hy@raisedlink{\hypertarget{q:#1}{}}%
+   \hyperlink{a:#1}{\sn@qhead{Question \thequestion}}\par\nopagebreak}
+  {\par}
+\newenvironment{solution}[1]
+  {\par\addvspace{18pt}%
+   \noindent\Hy@raisedlink{\hypertarget{a:#1}{}}%
+   \hyperlink{q:#1}{\sn@qhead{Answer to Question \ref*{#1}}}\par\nopagebreak}
+  {\par}
+
+% Parts (a), (b), ... of a question or of its solution.
+\newenvironment{qparts}
+  {\begin{enumerate}%
+   \renewcommand{\labelenumi}{\textbf{(\alph{enumi})}}%
+   \renewcommand{\theenumi}{\alph{enumi}}}
+  {\end{enumerate}}
+
+% \mks{n}: the mark allocation, "[n]", pushed to the right margin as on the
+% Cambridge papers; it drops to the next line if the part ends near the margin.
+% (Not \marks, which is a TeX primitive.)
+\newcommand{\mks}[1]{\unskip\nobreak\hfill\penalty50\hskip2em\null\nobreak\hfill\mbox{[#1]}}
+
+% \workspace{<length>}: blank space for the student's working, as on an
+% examination paper. Use roughly 1--1.5 cm per mark.
+\newcommand{\workspace}[1]{\par\vspace*{#1}}
+
+% \answerline[<prefix>]: the dotted answer line that ends a part on a
+% Cambridge paper, right-aligned, e.g. \answerline[$x =$] gives
+% "x = ..............................". Without a prefix, a bare dotted line.
+\newcommand{\answerline}[1][]{\par\vspace{6pt}\noindent\hfill#1\enspace
+  \makebox[0.42\linewidth]{\dotfill}\par}
+
+% Mark-scheme codes in the answers, in whatever convention the exam uses
+% (Cambridge: M1, A1, B1; HKEAA: 1M, 1A). \ms{...} sets the code(s) at the
+% right margin of the current line of text:
+%   ... so x = 5. \ms{A1}
+% Inside align* or another multi-line display, \hfill has no effect; use
+% \msalign{...}, which places the code as the line's tag at the right margin:
+%   x &= 5 \msalign{A1} \\
+\newcommand{\ms}[1]{\unskip\nobreak\hfill\penalty50\hskip1.5em\null\nobreak\hfill
+  \mbox{\small\bfseries\color{notenavy}#1}}
+
+\newcommand{\msalign}[1]{\tag*{\small\bfseries\color{notenavy}#1}}
+
+% \mcoptions{A}{B}{C}{D}: the four options of a multiple-choice question in a
+% 2 x 2 grid. The 10 pt gap between the rows leaves room for stacked fractions
+% such as \dfrac{x}{x-1}, which are taller than an ordinary table row.
+\newcommand{\mcoptions}[4]{\par\medskip\noindent
+  \begin{tabular}{@{}l@{\hspace{4em}}l@{}}
+  \textbf{A.}\ \ #1 & \textbf{B.}\ \ #2 \\[10pt]
+  \textbf{C.}\ \ #3 & \textbf{D.}\ \ #4
+  \end{tabular}\par}
+
+% \papersection{<title>}: an unnumbered, ruled navy heading on a fresh page,
+% listed in the contents, for the sections of an exercise sheet ("Section A:
+% no calculator", "Answers and explanations"). It mirrors the class's \part
+% heading without the "Part N" number, which would read oddly on a paper.
+\newcommand{\papersection}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{part}{#1}%
+  {\LARGE\bfseries\color{notenavy}#1\par}%
+  \vspace{2pt}{\color{notenavy}\hrule height 0.6pt}\vspace{14pt}%
+  \@afterheading}
+
+\endinput

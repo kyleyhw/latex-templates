@@ -1,0 +1,42 @@
+# Exercises
+
+An exam-style exercise sheet built on `lecturenotes.cls` with the
+`studentnotes.sty` add-on: an instructions page in the manner of an
+examination front cover, structured and multiple-choice sections with marks
+and working space, and an answer section whose solutions are linked to their
+questions in both directions and carry mark-scheme codes.
+
+```
+exercises/
+├── template.tex              every element once, with placeholder questions
+├── template.pdf              template.tex, compiled
+├── lecturenotes.cls          copy of ../lecture-notes/lecturenotes.cls
+├── studentnotes.sty          copy of ../lecture-notes/studentnotes.sty
+├── README.md                 this file
+└── docs/
+    └── formatting-guide.md   every element, with its rationale
+```
+
+The class and the add-on are copies, so that this directory is
+self-contained like the others; keep them identical to the files in
+`../lecture-notes/` (the compile test checks this).
+
+## Documentation
+
+- [Formatting guide](docs/formatting-guide.md): the sheet's structure, the
+  question and answer machinery, marks and mark-scheme codes, working space,
+  multiple choice, figures in questions, and checking.
+- [Student notes add-on](../lecture-notes/docs/student-notes.md): the notes
+  elements of `studentnotes.sty`.
+
+## Usage
+
+Copy the directory, rename `template.tex`, and replace the placeholder
+questions. Build with two pdfLaTeX passes (contents, the question–answer links
+and the "x of y" footer need the second):
+
+```bash
+pdflatex template.tex && pdflatex template.tex
+```
+
+[`template.pdf`](template.pdf) shows the result.
