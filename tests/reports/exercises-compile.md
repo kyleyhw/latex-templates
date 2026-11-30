@@ -68,3 +68,7 @@ and killed every second run. That fault is fixed by using a primitive strut
 | Cover fits one page | rendered page 1 | ✓ |
 | Copies identical | `cmp` of both `studentnotes.sty` copies, and of both `lecturenotes.cls` copies | ✓ |
 | Student-notes template unaffected | `lecture-notes/student-template.tex`, two passes | ✓ 0 warnings |
+
+## Revision 2026-11-30: no verification appendix
+
+At the author's decision, the numerical-verification appendix was removed from the template. Checks belong in a script and test report kept with the source, never in the PDF; the formatting guide (§1 principle 3 and §15) records the rule. The template was rebuilt from a clean directory with two passes: exit 0, no warnings, no over/underfull boxes, and no "Numerical verification" text in the PDF.

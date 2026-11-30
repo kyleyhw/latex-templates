@@ -24,3 +24,4 @@ This document outlines the planned phases and tasks for developing latex-templat
 10. [completed] `exercises/`: exam-style exercise-sheet template (one-page front cover with an automatic marking grid since 2026-11-30) on the class and the add-on: question/solution links both ways, marks, working space, answer lines, mark-scheme codes (Cambridge and HKEAA conventions), multiple-choice grid.
     - [completed] `template.tex`, `README.md`, `docs/formatting-guide.md`
 11. [completed] Compile verification of both (`tests/reports/student-notes-compile.md`, `tests/reports/exercises-compile.md`).
+12. [completed] Removed the numerical-verification appendix from all templates; checks are recorded in test reports, never in PDFs (formatting guide §1 principle 3, §15).

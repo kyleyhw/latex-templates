@@ -12,8 +12,7 @@ below once. Each rule is followed by its rationale.
 | 2 | One section per paper or question type | `\papersection{Section A: ...}` |
 | 3 | Answers and explanations | `\papersection{Answers and explanations}` |
 | 4 | Questions by syllabus objective | `\papersection{Questions by syllabus objective}` and a table |
-| 5 | Numerical verification | `\appendix` `\section{Numerical verification}` |
-| 6 | References | `thebibliography` |
+| 5 | References | `thebibliography` |
 
 - **`\papersection` instead of `\part`.** The class numbers Parts from 0,
   and "Part 0 — Section A" reads oddly on an exam paper. `\papersection`
@@ -142,7 +141,8 @@ to `\linewidth`, which enlarges its labels.
 Before a sheet is used:
 
 1. every answer, including every multiple-choice distractor, is checked
-   independently by computer, and the checks are listed in Appendix A;
+   independently by computer, by a script kept with the source, and the
+   results are recorded in a test report: never in the sheet itself;
 2. the mark codes of each part sum to its marks;
 3. both link targets, `q:<key>` and `a:<key>`, exist for every question (in a
    build with `\pdfcompresslevel=0 \pdfobjcompresslevel=0`, search the PDF

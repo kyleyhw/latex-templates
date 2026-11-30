@@ -4,8 +4,9 @@ A LaTeX class for self-contained, first-principles lecture notes: a centred
 title page, contents on their own page, each Part on a fresh page under a
 ruled navy heading, one shared counter for every numbered statement, boxed
 summaries and algorithms, figures whose captions carry the interpretation,
-thin-ruled tables, a numerical-verification appendix, and clickable
-kind-aware cross-references.
+thin-ruled tables, and clickable kind-aware cross-references. Every claim
+is checked numerically by a script kept with the source; the checks are
+recorded in a test report, not printed in the note.
 
 ```
 lecture-notes/
@@ -30,7 +31,7 @@ lecture-notes/
 
 - [Formatting guide](docs/formatting-guide.md): the document skeleton, the
   statement system, mathematical typography, figures, tables,
-  cross-references, citations, the verification appendix, and the design
+  cross-references, citations, numerical verification, and the design
   values with the reasons for each.
 
 ## Usage
@@ -52,10 +53,10 @@ Every note has the same skeleton, which the reading order of the document
 enforces:
 
 ```
-title page ─► contents ─► front matter ─► Part 0 ─► Parts I…N-1 ─► Part N ─► Appendix A ─► References
-                          (prerequisites,   notation,   the subject,   practice:   numerical
-                           outcomes,        results     derived from   case study, verification
-                           reading map)     used, terms first principles limits    table
+title page ─► contents ─► front matter ─► Part 0 ─► Parts I…N-1 ─► Part N ─► References
+                          (prerequisites,   notation,   the subject,   practice:
+                           outcomes,        results     derived from   case study,
+                           reading map)     used, terms first principles limits
 ```
 
 Numbering is designed so that a number alone locates anything.

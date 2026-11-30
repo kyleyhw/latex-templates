@@ -36,3 +36,7 @@ after `cleveref`, as the class's own statements are.
 | Elements render | Big idea box, Method box, Answer line, footnoted quick check, summary | ✓ |
 
 No failures.
+
+## Revision 2026-11-30: no verification appendix
+
+At the author's decision, the numerical-verification appendix was removed from the template. Checks belong in a script and test report kept with the source, never in the PDF; the formatting guide (§1 principle 3 and §15) records the rule. The template was rebuilt from a clean directory with two passes: exit 0, no warnings, no over/underfull boxes, and no "Numerical verification" text in the PDF.

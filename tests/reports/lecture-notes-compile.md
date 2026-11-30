@@ -74,3 +74,7 @@ fit before a forced `\clearpage`), which a long note would rarely exercise.
 Verified on TeX Live 2023 only. MiKTeX was not tested. The class avoids the
 one package combination known to break there (`colortbl` with some
 `array.sty` releases), but compatibility is not demonstrated.
+
+## Revision 2026-11-30: no verification appendix
+
+At the author's decision, the numerical-verification appendix was removed from the template. Checks belong in a script and test report kept with the source, never in the PDF; the formatting guide (§1 principle 3 and §15) records the rule. The template was rebuilt from a clean directory with two passes: exit 0, no warnings, no over/underfull boxes, and no "Numerical verification" text in the PDF.
