@@ -58,7 +58,7 @@
 
 % ---------------------------------------------------------------------------
 % Title-page metadata: \title, \author and \date as usual, plus
-%   \subtitle{...}      the question the note answers (title page);
+%   \subtitle{...}      the syllabus and section the note covers (title page);
 %   \series{...}        right-hand running header, e.g. "Course --- lecture notes";
 %   \runningtitle{...}  left-hand running header (defaults to \title).
 % ---------------------------------------------------------------------------

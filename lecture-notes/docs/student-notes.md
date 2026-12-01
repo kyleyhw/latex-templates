@@ -48,4 +48,6 @@ for introduce each idea with a puzzle the reader's existing tools cannot
 settle, show why each definition is forced by what we want to keep true,
 check results against known cases, state the moral of each section in one
 sentence, and follow each idea with a short *Quick check* whose answer is in
-a footnote.
+a footnote. The puzzles go inside the sections, where they arrive with their
+context, not on the title page: there the subtitle names the syllabus and the
+section the note covers.

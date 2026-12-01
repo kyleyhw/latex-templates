@@ -40,3 +40,9 @@ No failures.
 ## Revision 2026-11-30: no verification appendix
 
 At the author's decision, the numerical-verification appendix was removed from the template. Checks belong in a script and test report kept with the source, never in the PDF; the formatting guide (§1 principle 3 and §15) records the rule. The template was rebuilt from a clean directory with two passes: exit 0, no warnings, no over/underfull boxes, and no "Numerical verification" text in the PDF.
+
+## Revision 2026-12-01: syllabus and section in the subtitle
+
+**Runtime:** clean rebuild 1.5 s (`latexmk -C`, then `latexmk -pdf`, two pdfLaTeX passes).
+
+At the author's decision, the subtitle no longer holds "the one question this note answers". On its own on the title page, such a question often read as forced. The subtitle now names the course or syllabus and the section the note covers, on two lines. Intuition questions stay inside the sections. The formatting guide (§3 and the §18 class reference), `docs/student-notes.md` (Voice) and the class's header comment record the change; the class code is unchanged. Rebuilt from a clean directory: exit 0, no warnings, no over/underfull boxes. The text of page 1, extracted with `pdftotext`, is the title, the two subtitle lines, the author and the date, with no question.

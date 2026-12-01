@@ -89,17 +89,24 @@ and Part 0.
 
 ```latex
 \title{Title of the Note}
-\subtitle{The one question this note answers?}
+\subtitle{Course or syllabus\\ Section covered, e.g.\ Topic 3: objectives 3.1--3.4}
 \author{Author Name}
 \series{Series name --- lecture notes}
 \runningtitle{Short title}   % optional; defaults to \title
 \date{...}                   % optional; defaults to "Month Year"
 ```
 
-- **The subtitle is a question**, namely the one the note answers ("Why does
-  gradient descent converge?"). *Rationale:* it tells a reader at
-  a glance whether this is the note they need, and in a series the subtitles
-  together form a map of the series.
+- **The subtitle names the syllabus and the section the note covers**, on two
+  lines: the course or syllabus (with its version, if it has one), then the
+  topic and its objectives, e.g. "Cambridge IGCSE Additional Mathematics
+  (0606), syllabus for 2028--2030 / Topic 1: Functions, objectives 1.1--1.8".
+  For a note that follows no syllabus, name the course and the part of it
+  covered. *Rationale:* it tells a reader at a glance whether this is the note
+  they need, and lets the note be checked against the official document.
+- **No question on the title page.** An earlier version made the subtitle the
+  one question the note answers. On its own, without context, such a question
+  often reads as forced. Questions that build intuition belong inside the
+  sections, where they open an idea with its context (§16).
 - **The title page carries nothing else**: title, subtitle, author, date,
   vertically centred. It counts as page 1 but carries no header or number.
 - **Running header:** the note's title on the left, the series name on the
@@ -412,7 +419,7 @@ directory on `TEXINPUTS`.
 
 | Command / environment | Purpose |
 | :--- | :--- |
-| `\subtitle{...}` | question the note answers (title page) |
+| `\subtitle{...}` | syllabus and section the note covers (title page) |
 | `\series{...}` | right-hand running header (default "Lecture notes") |
 | `\runningtitle{...}` | left-hand running header (default `\title`) |
 | `\part{...}` | Part heading on a fresh page, numbered 0, I, II, … |
