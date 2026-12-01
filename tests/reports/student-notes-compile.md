@@ -46,3 +46,5 @@ At the author's decision, the numerical-verification appendix was removed from t
 **Runtime:** clean rebuild 1.5 s (`latexmk -C`, then `latexmk -pdf`, two pdfLaTeX passes).
 
 At the author's decision, the subtitle no longer holds "the one question this note answers". On its own on the title page, such a question often read as forced. The subtitle now names the course or syllabus and the section the note covers, on two lines. Intuition questions stay inside the sections. The formatting guide (§3 and the §18 class reference), `docs/student-notes.md` (Voice) and the class's header comment record the change; the class code is unchanged. Rebuilt from a clean directory: exit 0, no warnings, no over/underfull boxes. The text of page 1, extracted with `pdftotext`, is the title, the two subtitle lines, the author and the date, with no question.
+
+**Follow-up (same day).** The subtitle was shortened to one line in three parts, e.g. "CIE 0606 (2028–2030) · Topic 4 · Objectives 4.1–4.5", without repeating the title. Rebuilt from clean: exit 0, no warnings, no over/underfull boxes.

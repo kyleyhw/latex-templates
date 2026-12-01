@@ -89,19 +89,19 @@ and Part 0.
 
 ```latex
 \title{Title of the Note}
-\subtitle{Course or syllabus\\ Section covered, e.g.\ Topic 3: objectives 3.1--3.4}
+\subtitle{Syllabus (version)\quad$\cdot$\quad Topic 3\quad$\cdot$\quad Objectives 3.1--3.4}
 \author{Author Name}
 \series{Series name --- lecture notes}
 \runningtitle{Short title}   % optional; defaults to \title
 \date{...}                   % optional; defaults to "Month Year"
 ```
 
-- **The subtitle names the syllabus and the section the note covers**, on two
-  lines: the course or syllabus (with its version, if it has one), then the
-  topic and its objectives, e.g. "Cambridge IGCSE Additional Mathematics
-  (0606), syllabus for 2028--2030 / Topic 1: Functions, objectives 1.1--1.8".
-  For a note that follows no syllabus, name the course and the part of it
-  covered. *Rationale:* it tells a reader at a glance whether this is the note
+- **The subtitle names the syllabus and the section the note covers**, on one
+  line, in three parts separated by `\quad$\cdot$\quad`: the syllabus code
+  with its version in brackets, the section number, and the objectives, e.g.
+  "CIE 0606 (2028–2030) · Topic 4 · Objectives 4.1–4.5". It does not repeat
+  the section's name, which is already the title. For a note that follows no
+  syllabus, name the course and the part of it covered. *Rationale:* it tells a reader at a glance whether this is the note
   they need, and lets the note be checked against the official document.
 - **No question on the title page.** An earlier version made the subtitle the
   one question the note answers. On its own, without context, such a question
