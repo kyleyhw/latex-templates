@@ -79,9 +79,11 @@
   \begin{titlepage}
     \vspace*{\fill}
     \begin{center}
-      {\LARGE\bfseries\color{notenavy}\@title\par
-       \ifx\ln@subtitle\@empty\else
-         \vskip 0.4em{\large\ln@subtitle\par}\fi}
+      {\LARGE\bfseries\color{notenavy}\@title\par}
+      % The subtitle is a reference line (syllabus | section | objectives), so it
+      % is set quieter than the title: regular weight, normal size, dark grey.
+      \ifx\ln@subtitle\@empty\else
+        \vskip 0.6em{\normalsize\mdseries\color{black!70}\ln@subtitle\par}\fi
       \vskip 3em
       {\large\@author\par}
       \vskip 1.5em

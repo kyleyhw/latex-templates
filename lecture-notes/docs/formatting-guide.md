@@ -89,7 +89,7 @@ and Part 0.
 
 ```latex
 \title{Title of the Note}
-\subtitle{Syllabus (version)\quad$\cdot$\quad Topic 3\quad$\cdot$\quad Objectives 3.1--3.4}
+\subtitle{Syllabus (version)\quad\textbar\quad Topic 3\quad\textbar\quad Objectives 3.1--3.4}
 \author{Author Name}
 \series{Series name --- lecture notes}
 \runningtitle{Short title}   % optional; defaults to \title
@@ -97,9 +97,11 @@ and Part 0.
 ```
 
 - **The subtitle names the syllabus and the section the note covers**, on one
-  line, in three parts separated by `\quad$\cdot$\quad`: the syllabus code
+  line, in three parts separated by `\quad\textbar\quad`: the syllabus code
   with its version in brackets, the section number, and the objectives, e.g.
-  "CIE 0606 (2028–2030) · Topic 4 · Objectives 4.1–4.5". It does not repeat
+  "CIE 0606 (2028–2030) | Topic 4 | Objectives 4.1–4.5". The class sets it
+  in regular weight, normal size and dark grey, so that it reads as a
+  reference line under the title rather than competing with it. It does not repeat
   the section's name, which is already the title. For a note that follows no
   syllabus, name the course and the part of it covered. *Rationale:* it tells a reader at a glance whether this is the note
   they need, and lets the note be checked against the official document.
