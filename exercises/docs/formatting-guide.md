@@ -10,9 +10,11 @@ below once. Each rule is followed by its rationale.
 | :--- | :--- | :--- |
 | 1 | Front cover: header, name and date, instructions, information, marking grid, links | `\examcover`, then the lists, `\markgrid`, `\examcontents` |
 | 2 | One section per paper or question type | `\papersection{Section A: ...}` |
-| 3 | Answers and explanations | `\papersection{Answers and explanations}` |
-| 4 | Questions by syllabus objective | `\papersection{Questions by syllabus objective}` and a table |
-| 5 | References | `thebibliography` |
+| 3 | Answers and explanations * | `\papersection{Answers and explanations}` |
+| 4 | Questions by syllabus objective * | `\papersection{Questions by syllabus objective}` and a table |
+| 5 | References * | `thebibliography` |
+
+\* Only in the version with answers (§9).
 
 - **`\papersection` instead of `\part`.** The class numbers Parts from 0,
   and "Part 0 — Section A" reads oddly on an exam paper. `\papersection`
@@ -23,8 +25,8 @@ below once. Each rule is followed by its rationale.
   it takes, how many marks it carries, and the rules; a mostly empty title
   page and a separate contents page delay the first question by two pages.
 - **The cover imitates the real front cover**, with the examination's own
-  rules (calculators, accuracy, total marks, timing) and one line saying that
-  question numbers are links. *Rationale:* practising under the real
+  rules (calculators, accuracy, total marks, timing) and, in the version with
+  answers, one line saying that question numbers are links. *Rationale:* practising under the real
   instructions is part of the practice.
 - **Sections follow the real papers**, e.g. "Section A: no calculator" and
   "Section B: calculator allowed", or "Section A: conventional questions" and
@@ -47,7 +49,7 @@ below once. Each rule is followed by its rationale.
 | `\examcover{course}{title}{summary}` | course and topic line, title over a navy rule, summary line, name and date lines; no running header on the cover |
 | `\totalquestions`, `\totalmarks` | the number of questions and the total marks, counted from the questions themselves (`??` until the second run, like an unresolved reference) |
 | `\markgrid` | the marker's grid: blocks of up to ten questions with their marks available and empty score boxes, then the total |
-| `\examcontents` | one line of links to the sections with page numbers |
+| `\examcontents` | one line of links to the sections with page numbers; nothing if the sheet has a single section |
 
 - **The grid and the totals are built from the questions.** Each question
   adds up its `\mks` values and writes the total to the `.aux` file, so the
@@ -82,7 +84,7 @@ Stem of the question.
   answer; clicking "Answer to Question 3" jumps back. Because the key, not the
   position, names the targets, a solution can sit anywhere after its
   question. Targets are raised by one line so that a jump shows the heading
-  itself.
+  itself. In the version without answers the question headings are plain text.
 - **Questions are numbered automatically** with their own counter;
   cite one with `\ref{q:key}`.
 - **Parts** use `qparts`, labelled **(a)**, **(b)**, … in both the question
@@ -144,10 +146,36 @@ Before a sheet is used:
    independently by computer, by a script kept with the source, and the
    results are recorded in a test report: never in the sheet itself;
 2. the mark codes of each part sum to its marks;
-3. both link targets, `q:<key>` and `a:<key>`, exist for every question (in a
-   build with `\pdfcompresslevel=0 \pdfobjcompresslevel=0`, search the PDF
+3. in the version with answers, both link targets, `q:<key>` and `a:<key>`,
+   exist for every question (in a build with `\pdfcompresslevel=0 \pdfobjcompresslevel=0`, search the PDF
    for `(q:` and `(a:`);
 4. the cover's totals (`\totalmarks`) agree with the total stated in the
    Information list, which is typed by hand;
-5. the log has no warnings or overfull or underfull boxes, and every page has
-   been looked at.
+5. the version without answers contains no solution heading or mark code
+   (search the output of `pdftotext`);
+6. the logs of both versions have no warnings or overfull or underfull boxes,
+   and every page has been looked at.
+
+## 9. Two versions from one source
+
+| File | Builds |
+| :--- | :--- |
+| `<sheet>.tex` | the questions only, to work on |
+| `<sheet>-with-answers.tex` | the same questions, then the answers, the objectives table and the references |
+
+`<sheet>.tex` holds everything. The second file only switches the answers on:
+
+```latex
+\def\withanswers{}
+\input{<sheet>}
+```
+
+- **`\ifshowanswers ... \fi`** surrounds the source from the answers section to
+  just before `\end{document}`, and the cover's line about links to answers.
+- **`\answerslabel`** ends the title and the cover title. It prints
+  " with answers" in the second version and nothing in the first, so a printed
+  sheet says which one it is.
+
+*Rationale:* a sheet is often given out before its answers. One source means that
+a correction to a question reaches both versions; with two separate files they
+would drift apart. Build both after any change.

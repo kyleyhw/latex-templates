@@ -13,7 +13,7 @@
 % Documentation: docs/student-notes.md (lecture-notes/) and
 % docs/formatting-guide.md (exercises/).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{studentnotes}[2026/11/30 v1.1 Student-level additions to lecturenotes.cls]
+\ProvidesPackage{studentnotes}[2026/12/31 v1.2 Student-level additions to lecturenotes.cls]
 
 % ---------------------------------------------------------------------------
 % Spacing. The class's 6 pt paragraph skip suits dense notes for experts; a
@@ -80,6 +80,18 @@
 % after its question. Targets are raised by one line (\Hy@raisedlink) so that
 % a jump shows the heading itself, not the line below it.
 % ---------------------------------------------------------------------------
+%
+% Two versions of a sheet come from one source, <sheet>.tex:
+%   <sheet>.tex                the questions only
+%   <sheet>-with-answers.tex   questions and answers; two lines:
+%       \def\withanswers{}
+%       \input{<sheet>}
+% In the source, everything from the answers section to \end{document} sits
+% between \ifshowanswers and \fi, and so does any cover text about the answers.
+% \answerslabel adds " with answers" to the titles of the second version.
+\newif\ifshowanswers
+\ifdefined\withanswers\showanswerstrue\fi
+\newcommand{\answerslabel}{\ifshowanswers\space with answers\fi}
 \newcounter{question}
 \newcounter{sn@qmarks}% marks of the current question, summed by \mks
 \newcommand{\sn@qhead}[1]{\textbf{\color{notenavy}#1}}
@@ -87,7 +99,8 @@
   {\par\addvspace{18pt}\refstepcounter{question}\label{#1}%
    \setcounter{sn@qmarks}{0}%
    \noindent\Hy@raisedlink{\hypertarget{q:#1}{}}%
-   \hyperlink{a:#1}{\sn@qhead{Question \thequestion}}\par\nopagebreak}
+   \ifshowanswers\hyperlink{a:#1}{\sn@qhead{Question \thequestion}}%
+   \else\sn@qhead{Question \thequestion}\fi\par\nopagebreak}
   {\par\sn@recordquestion}
 \newenvironment{solution}[1]
   {\par\addvspace{18pt}%
@@ -243,23 +256,28 @@
 % \examcontents: one line of links to the sections of the sheet, with page
 % numbers, e.g. "Section A: no calculator, p. 3 · Answers and explanations,
 % p. 20". Each \papersection records its title and page in the .aux file and
-% sets a link target. \examcontents also closes the cover's group, so it must
+% sets a link target. A sheet with a single section (one section of questions,
+% no answers) gets no such line. \examcontents also closes the cover's group, so it must
 % be the last thing on the cover.
 \newcounter{sn@ps}
 \newcommand{\sn@psentry}[3]{%
   \ifcsname sn@ps@#1\endcsname\else
     \expandafter\gdef\csname sn@ps@#1\endcsname{}%
+    \gdef\sn@lastps{#1}%
     \g@addto@macro\sn@pslist{\sn@psitem{#1}{#2}{#3}}%
   \fi}
 \def\sn@pslist{}
+\def\sn@lastps{0}
 \newif\ifsn@firstps
 \newcommand{\sn@psitem}[3]{%
   \ifsn@firstps\sn@firstpsfalse\else\quad$\cdot$\quad\fi
   \mbox{\hyperlink{ps:#1}{#2}, p.\,#3}}
 \newcommand{\examcontents}{%
-  \par\raggedright\noindent\textbf{On this sheet}\quad
-  \ifx\sn@pslist\@empty\textit{(appears after a second LaTeX run)}\else
-    \sn@firstpstrue{\hypersetup{linkcolor=notenavy}\sn@pslist}\fi
+  \ifnum\sn@lastps=1 \else
+    \par\raggedright\noindent\textbf{On this sheet}\quad
+    \ifx\sn@pslist\@empty\textit{(appears after a second LaTeX run)}\else
+      \sn@firstpstrue{\hypersetup{linkcolor=notenavy}\sn@pslist}\fi
+  \fi
   \par\endgroup}
 
 \endinput

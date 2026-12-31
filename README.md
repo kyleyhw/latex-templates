@@ -23,8 +23,10 @@ latex-templates/
 │       ├── formatting-guide.md
 │       └── student-notes.md
 ├── exercises/                         exam-style exercise sheets
-│   ├── template.tex
+│   ├── template.tex                   builds the questions only
 │   ├── template.pdf
+│   ├── template-with-answers.tex      builds the questions and the answers
+│   ├── template-with-answers.pdf
 │   ├── lecturenotes.cls               copy of lecture-notes/lecturenotes.cls
 │   ├── studentnotes.sty               copy of lecture-notes/studentnotes.sty
 │   ├── README.md
@@ -57,7 +59,7 @@ latex-templates/
 | :--- | :--- | :--- |
 | [Lecture notes](lecture-notes/README.md) | `lecturenotes.cls` | self-contained teaching documents that derive a subject from first principles and close on a worked case |
 | [Lecture notes for students](lecture-notes/docs/student-notes.md) | `lecturenotes.cls` + `studentnotes.sty` | the same notes written for school students: intuition boxes, method boxes, worked examples with answer lines, roomier spacing |
-| [Exercises](exercises/README.md) | `lecturenotes.cls` + `studentnotes.sty` | exam-style practice sheets: an instructions page, marks and working space, multiple choice, and answers with mark-scheme codes, linked to their questions both ways |
+| [Exercises](exercises/README.md) | `lecturenotes.cls` + `studentnotes.sty` | exam-style practice sheets: an instructions page, marks and working space, multiple choice, and answers with mark-scheme codes, linked to their questions both ways; one source builds a version without answers and one with |
 | [CV](cv/README.md) | none — `extarticle` preamble | a two-page curriculum vitae whose vertical spacing is declared as an explicit, ordered rhythm rather than inherited from list defaults |
 
 ## Documentation

@@ -72,3 +72,25 @@ and killed every second run. That fault is fixed by using a primitive strut
 ## Revision 2026-11-30: no verification appendix
 
 At the author's decision, the numerical-verification appendix was removed from the template. Checks belong in a script and test report kept with the source, never in the PDF; the formatting guide (§1 principle 3 and §15) records the rule. The template was rebuilt from a clean directory with two passes: exit 0, no warnings, no over/underfull boxes, and no "Numerical verification" text in the PDF.
+
+## Revision 2026-12-31: versions without and with answers
+
+**Runtime:** `template.tex` 1.36 s (pass 1: 0.74 s, pass 2: 0.63 s); `template-with-answers.tex` 1.39 s (0.62 s, 0.76 s), from a clean directory.
+
+**What changed.** `studentnotes.sty` (v1.2) gained `\ifshowanswers` and `\answerslabel`. `template.tex` now builds the questions only, and `template-with-answers.tex` builds the same source with the answers.
+
+**Why it was tested.** An answer left in the version without answers defeats its purpose, and a question heading that still linked to a missing answer would do nothing when clicked.
+
+**Test data.** The template itself: it has a structured and a multiple-choice question, so both kinds of answer must be hidden in one version and present in the other.
+
+| Check | Method | Result |
+| :--- | :--- | :--- |
+| Both compile, settle | exit codes; diagnostics in the log after pass 2 | ✓ 0 for both, 0 diagnostics |
+| No answers in `template.pdf` | `pdftotext`, searched for solution headings, "Key idea", mark codes and `??` | ✓ none |
+| Links | uncompressed builds: `template.pdf` has only the `q:` targets of its 2 questions; the other version has `q:` and `a:` for both | ✓ |
+| Cover | rendered page 1 of each: the title says "with answers" in the second only; the line of section links lists 2 and 4 sections; both total 6 marks | ✓ |
+| Page structure | rendered pages | ✓ 3 and 5 pages |
+| Copies identical | `cmp` of both `studentnotes.sty` copies and both `lecturenotes.cls` copies | ✓ |
+| Student-notes template unaffected | `lecture-notes/student-template.tex`, two passes; text compared with the committed PDF | ✓ 0 warnings, same text |
+
+No failures.

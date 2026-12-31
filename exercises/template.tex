@@ -6,11 +6,15 @@
 % the files in ../lecture-notes/ (keep them identical); the rules behind each
 % element are in docs/formatting-guide.md.
 %
+% One source gives two sheets: this file builds the questions only, and
+% template-with-answers.tex builds the questions and the answers.
+%
 % Build: pdflatex template.tex (run twice: contents, links and "x of y").
+%        pdflatex template-with-answers.tex (likewise).
 \documentclass{lecturenotes}
 \usepackage{studentnotes}
 
-\title{Topic: Exercises}
+\title{Topic: Exercises\answerslabel}
 \subtitle{Practice questions in the style of the examination}
 \author{Author Name}
 \series{Course name --- exercises}
@@ -18,7 +22,7 @@
 \begin{document}
 
 \examcover{Course name\quad$\cdot$\quad Topic number}
-  {Topic: Exercises}
+  {Topic: Exercises\answerslabel}
   {\totalquestions{} questions\quad$\cdot$\quad \totalmarks{} marks\quad$\cdot$\quad Section A: structured\quad$\cdot$\quad Section B: multiple choice}
 
 \subsubsection*{Instructions}
@@ -34,8 +38,10 @@
   \item The total mark for this sheet is \textbf{6}: Section A 5 marks,
         Section B 1 mark.
   \item The number of marks for each part is shown in brackets~[\,].
+\ifshowanswers
   \item Click a question number to jump to its answer; click the answer
         heading to come back.
+\fi
 \end{itemize}
 
 \markgrid
@@ -68,6 +74,7 @@ If $x^2 - 5x + 6 = 0$, then $x =$
 \workspace{2cm}
 \end{question}
 
+\ifshowanswers % from here to \end{document}: the version with answers only
 % ===========================================================================
 \papersection{Answers and explanations}
 % ===========================================================================
@@ -118,5 +125,7 @@ Objective & Content & Questions \\
 \begin{thebibliography}{9}
 \bibitem{ref-syllabus} Examining body (Year). \textit{Title of the syllabus.}
 \end{thebibliography}
+
+\fi
 
 \end{document}
